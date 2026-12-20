@@ -1,0 +1,6 @@
+media-to-upload/
+media-optimized/
+corners/backgrounds/*
+!corners/backgrounds/glacier.webp
+!corners/backgrounds/leaves.webp
+corners/theme.conf.user

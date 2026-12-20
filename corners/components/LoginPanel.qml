@@ -1,13 +1,21 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Window 2.15
+import "../i18n/Strings.js" as Strings
 
 Item {
+    id: loginPanelRoot
+
     property string user: userPanel.username
     property string password: passwordField.text
     property int session: sessionPanel.session
+    property var bgModel: null
+    property int bgIndex: 0
     property double inputHeight: Screen.height * 0.175 * 0.25 * config.Scale
     property double inputWidth: Screen.width * 0.175 * config.Scale
+
+    property var tr: Strings.get(config.Language, Qt.locale().name)
+    signal backgroundSelected(int index)
 
     Column {
         spacing: 8
@@ -19,6 +27,13 @@ Item {
 
         PowerPanel {}
         SessionPanel { id: sessionPanel }
+        BackgroundPanel {
+            bgModel: loginPanelRoot.bgModel
+            currentIndex: loginPanelRoot.bgIndex
+            visible: loginPanelRoot.bgModel !== null && loginPanelRoot.bgModel.count > 1
+
+            onBackgroundSelected: index => loginPanelRoot.backgroundSelected(index)
+        }
     }
 
     Column {
@@ -128,11 +143,11 @@ Item {
                     bold: true
                 }
 
-                text: config.LoginButtonText
+                text: config.LoginButtonText || loginPanelRoot.tr.login
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 
-                opacity: 0.5
+                opacity: 0.85
                 renderType: Text.NativeRendering
                 color: config.LoginButtonTextColor
             }

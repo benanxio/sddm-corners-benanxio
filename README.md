@@ -1,71 +1,43 @@
-# corners
+# sddm-corners-benanxio
 
-A very customizable [SDDM](https://github.com/sddm/sddm) theme that places controls on your screen corners.
+Versión modificada de [sddm-theme-corners](https://github.com/aczw/sddm-theme-corners) de **aczw**.
+El diseño base es suyo; esta versión se distribuye con la misma licencia, **GPL-3.0** (ver `LICENSE`).
 
-<img src="docs/glacier.png" width="45%"></img>
-<img src="docs/hanako.png" width="45%"></img>
-<img src="docs/loud.png" width="45%"></img>
-<img src="docs/sky.png" width="45%"></img>
+## Cambios sobre el original
 
-I couldn't really find a preexisting theme that I liked, so I made my own. Layout inspired by [sddm-chinese-painting-theme](https://github.com/fralonra/sddm-chinese-painting-theme).
+- Adaptado a Qt6.
+- Selector de fondos, con soporte de video.
+- Frase de bienvenida aleatoria con efecto de escritura (clic para cambiarla).
+- Línea de estado (equipo, distribución y kernel).
+- Botón para mostrar la contraseña.
+- Textos en español e inglés (`corners/i18n/Strings.js`).
 
-## Dependencies
-
-This theme does not require KDE Plasma, so make sure you have Qt 5 installed!
-
-- SDDM
-- Qt 5
-- Qt Graphical Effects
-- Qt SVG
-- Qt Quick Controls 2
-
-On Arch, run
+## Instalación (Fedora)
 
 ```sh
-pacman -Syu sddm qt5-graphicaleffects qt5-svg qt5-quickcontrols2
+./install.sh            # idioma del sistema
+./install.sh --lang es  # forzar español
 ```
 
-## Installation
+Ejecútalo como tu usuario; pide `sudo` solo cuando hace falta.
 
-### From the AUR
-
-For Arch users, the theme is available from the AUR [here](https://aur.archlinux.org/packages/sddm-theme-corners-git). Install it with your favorite AUR helper:
+Vista previa sin cerrar sesión:
 
 ```sh
-paru sddm-theme-corners-git
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/corners-benanxio
 ```
 
-### Manually
+## Fondos
 
-On other distros, download/clone this repo, and copy the `corners/` folder to `/usr/share/sddm/themes/`.
+El repositorio incluye `glacier.webp` y `leaves.webp` (del original). Los demás se descargan
+según `remote-backgrounds.list` (`nombre|tipo|archivo|sha256|url`). Para usar otra lista (por ejemplo, una privada):
+`BACKGROUNDS_LIST=/ruta/lista ./install.sh`. Si la URL está vacía o la
+descarga falla, ese fondo no aparece en el selector.
 
-```sh
-git clone https://github.com/aczw/sddm-theme-corners.git
-cd sddm-theme-corners/
-sudo cp -r corners/ /usr/share/sddm/themes/
-```
+El tipo `span` reparte una sola imagen entre todos los monitores (por ejemplo `luna-dual.webp`, 3840×1080);
+con un solo monitor usa el archivo sin `-dual`.
 
-## Configuration
+## Frases e idiomas
 
-Figured people would want to tinker on their own, so font, colors, size, corner radius, and more can all be configured. Please see [CONFIG.md](CONFIG.md) for a description of what each option does!
-
-If you haven't already, make sure to change the current theme that SDDM is using. On Arch, create a `.conf` file in `/etc/sddm.conf.d/` with the following contents:
-
-```conf
-[Theme]
-Current=corners
-```
-
-Check the [Arch Wiki](https://wiki.archlinux.org/title/SDDM#Configuration) for more info.
-
-You'll definitely want to configure the theme before using it. Out of the box it uses [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) for the font and assumes a screen DPI of 216 (basically, my setup).
-
-Edit `theme.conf` (inside `corners/`) as you see fit. I tried making most stuff customizable, but lemme know if you want more options.
-
-## License
-
-This project is licensed under GPLv3. Check it out [here](LICENSE).
-
-## Thanks!
-
-That's pretty much it :) I hope you enjoy the theme. Feedback is much appreciated!!
+Edita `corners/i18n/Strings.js`. Para añadir un idioma, copia un bloque y agrégalo también
+a la lista de `--lang` en `install.sh`.

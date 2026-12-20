@@ -1,0 +1,7 @@
+# name|type|file|sha256|url
+# type: image, video, span (one picture across all monitors)
+davidview|video|david-view.mp4|7e03dcce3c6d549273050dfb511b682dccf6941c471a9dc18009e724a3396440|
+luna|image|luna.webp|86d31b45af3f1ebb918c79051a95ff128392e42637b434765e1409f4ea551e61|
+lunadual|span|luna-dual.webp|141a6b2d1219df0991670e7e528ccbdfc1801c6f712160525c5c560fabc003c1|
+milkyway|image|milkyway.webp|54774155383e463913ee3e72ce7946e829af3fd4dca1938a634dee4bccc515b9|
+mountain|image|mountain.webp|aa5b84988f0efb2d24ee639efd29556503aee480c03b0e320cb44c4d4cb6b86e|

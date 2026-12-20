@@ -1,0 +1,53 @@
+#!/bin/sh
+# Installs the theme. Usage: ./install.sh [--lang auto|en|es]   (run as your user)
+set -eu
+cd "$(dirname "$0")"
+
+lang=auto
+if [ "${1:-}" = "--lang" ]; then lang=${2:?missing language}; fi
+case "$lang" in auto|en|es) ;; *) echo "unknown language: $lang" >&2; exit 1 ;; esac
+
+name=corners-benanxio
+dest=/usr/share/sddm/themes/$name
+deps="sddm qt6-qtdeclarative qt6-qtsvg qt6-qt5compat qt6-qtmultimedia qt6-qtimageformats atkinson-hyperlegible-next-fonts"
+
+missing=""
+for p in $deps; do rpm -q "$p" >/dev/null 2>&1 || missing="$missing $p"; done
+# dnf asks before installing: review the list
+[ -z "$missing" ] || sudo dnf install $missing
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cp -r corners/. "$work/"
+
+names=""; types=""; paths=""
+while IFS='|' read -r bg type file sum url; do
+    case "$bg" in ''|\#*) continue ;; esac
+    target="$work/backgrounds/$file"
+    if [ -n "$url" ] && [ ! -f "$target" ]; then
+        curl -fsSL --proto '=https' -o "$target" "$url" || rm -f "$target"
+    fi
+    if [ -f "$target" ] && echo "$sum  $target" | sha256sum -c --status; then
+        [ "$type" = asset ] && continue
+        names="$names$bg,"; types="$types$type,"; paths="${paths}backgrounds/$file,"
+    else
+        echo "skipping background $bg (not downloaded or checksum mismatch)" >&2
+        rm -f "$target"
+    fi
+done < "${BACKGROUNDS_LIST:-remote-backgrounds.list}"
+
+cat > "$work/theme.conf.user" <<CONF
+[General]
+Language="$lang"
+BackgroundNames="${names}glacier,leaves"
+BackgroundTypes="${types}image,image"
+BackgroundPaths="${paths}backgrounds/glacier.webp,backgrounds/leaves.webp"
+CONF
+
+sudo rm -rf "$dest"
+sudo mkdir -p "$dest"
+sudo cp -r "$work/." "$dest/"
+sudo chmod -R u=rwX,go=rX "$dest"
+sudo mkdir -p /etc/sddm.conf.d
+printf '[Theme]\nCurrent=%s\n' "$name" | sudo tee /etc/sddm.conf.d/10-tema.conf >/dev/null
+echo "Installed in $dest. Preview: sddm-greeter-qt6 --test-mode --theme $dest"

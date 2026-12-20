@@ -1,8 +1,10 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import "../i18n/Strings.js" as Strings
 
 Column {
     spacing: config.DateTimeSpacing
+    property var locale: Qt.locale(Strings.get(config.Language, Qt.locale().name).locale)
 
     Component.onCompleted: {
         timeLabel.updateTime();
@@ -13,7 +15,7 @@ Column {
         id: dateLabel
 
         function updateDate() {
-            text = new Date().toLocaleDateString(Qt.locale(), config.DateFormat);
+            text = new Date().toLocaleDateString(locale, config.DateFormat);
         }
 
         font {
@@ -33,7 +35,7 @@ Column {
         id: timeLabel
 
         function updateTime() {
-            text = new Date().toLocaleTimeString(Qt.locale(), config.TimeFormat);
+            text = new Date().toLocaleTimeString(locale, config.TimeFormat);
         }
 
         font {

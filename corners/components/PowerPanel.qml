@@ -1,8 +1,10 @@
-import QtGraphicalEffects 1.15
+import Qt5Compat.GraphicalEffects
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import "../i18n/Strings.js" as Strings
 
 Item {
+    property var tr: Strings.get(config.Language, Qt.locale().name)
     implicitHeight: powerButton.height
     implicitWidth: powerButton.width
 
@@ -10,15 +12,15 @@ Item {
         id: powerModel
 
         ListElement {
-            name: "Sleep"
+            key: "sleep"
         }
 
         ListElement {
-            name: "Restart"
+            key: "restart"
         }
 
         ListElement {
-            name: "Shut\nDown"
+            key: "shutdown"
         }
     }
 
@@ -182,7 +184,7 @@ Item {
                         renderType: Text.NativeRendering
                         horizontalAlignment: Text.AlignHCenter
                         color: config.PopupColor
-                        text: name
+                        text: tr[key]
                         opacity: 0
                     }
                 }

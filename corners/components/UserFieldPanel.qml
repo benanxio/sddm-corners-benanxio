@@ -1,9 +1,12 @@
-import QtGraphicalEffects 1.12
+import Qt5Compat.GraphicalEffects
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import "../i18n/Strings.js" as Strings
 
 TextField {
     id: usernameField
+
+    property var tr: Strings.get(config.Language, Qt.locale().name)
 
     height: inputHeight
     width: inputWidth
@@ -16,7 +19,8 @@ TextField {
     }
 
     text: userModel.lastUser
-    placeholderText: config.UserPlaceholderText
+    placeholderText: config.UserPlaceholderText || tr.user
+    placeholderTextColor: "#a6adc8"
     horizontalAlignment: Text.AlignHCenter
 
     color: config.InputTextColor

@@ -1,7 +1,8 @@
-import QtGraphicalEffects 1.12
+import Qt5Compat.GraphicalEffects
 import QtQml.Models 2.15
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import "../i18n/Strings.js" as Strings
 
 Column {
     property var username: usernameField.text
@@ -9,6 +10,9 @@ Column {
     spacing: 30
 
     Component.onCompleted: {
+        if (usernameField.text === "" && userWrapper.items.count > 0) {
+            usernameField.text = userWrapper.items.get(Math.max(0, userList.currentIndex)).model.name;
+        }
         if (userPicture.enabled) {
             userPicture.source = userWrapper.items.get(userList.currentIndex).model.icon;
         }
@@ -274,7 +278,7 @@ Column {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 color: config.PopupActiveColor
-                text: "Incorrect username\nor password!"
+                text: Strings.get(config.Language, Qt.locale().name).denied
             }
 
             enter: Transition {
