@@ -3,6 +3,8 @@
 Versión modificada de [sddm-theme-corners](https://github.com/aczw/sddm-theme-corners) de **aczw**.
 El diseño base es suyo; esta versión se distribuye con la misma licencia, **GPL-3.0** (ver `LICENSE`).
 
+![Vista del login](docs/preview.webp)
+
 ## Cambios sobre el original
 
 - Adaptado a Qt6.
