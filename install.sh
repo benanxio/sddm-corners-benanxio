@@ -60,5 +60,13 @@ sudo cp -r "$work/." "$dest/"
 sudo chmod -R u=rwX,go=rX "$dest"
 sudo mkdir -p /etc/sddm.conf.d
 printf '[Theme]\nCurrent=%s\n' "$name" | sudo tee /etc/sddm.conf.d/10-tema.conf >/dev/null
+# installing a theme is not enough if another login manager is in charge
+if ! systemctl is-enabled --quiet sddm.service 2>/dev/null; then
+    sudo systemctl enable --force sddm.service
+    echo "SDDM enabled as the login manager (applies after reboot)."
+    echo "To go back: sudo systemctl enable --force <previous, e.g. gdm>"
+fi
+
 printf '\n%s%sDone.%s\n' "$bold" "$accent" "$reset"
+echo "Reboot to see the new login screen."
 echo "Installed in $dest. Preview: sddm-greeter-qt6 --test-mode --theme $dest"

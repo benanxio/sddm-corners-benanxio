@@ -21,7 +21,8 @@ El diseño base es suyo; esta versión se distribuye con la misma licencia, **GP
 ./install.sh --lang es  # forzar español
 ```
 
-Ejecútalo como tu usuario; pide `sudo` solo cuando hace falta.
+Ejecútalo como tu usuario; pide `sudo` solo cuando hace falta. Si usas otro gestor de inicio,
+el instalador activa SDDM (se aplica al reiniciar).
 
 Vista previa sin cerrar sesión:
 
